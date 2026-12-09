@@ -102,7 +102,7 @@ You can check in the [configure](configure) folder or use values from the [dump]
 | Sabrent        | EC-SNVE     | RTL9210B     | [config](configure/RTL9210B_CG_SABRANT_EC-SNVE.cfg)  |                                      |       |
 | Mokin          | MOUD0501    | RTL9210B     |                                                      | [dump](dump/MOKiN.txt)               |       |
 | Ugreen         | CM559       | RTL9210B     | [config](configure/RTL9210B_CG_UGREEN.cfg)           | [dump](dump/UGREEN.txt)              |       |
-| Ugreen         | CM400       | RTL9210B     | [config](configure/RTL9210B_CG_UGREEN.cfg)           |                                      | Tested with firmware [1.35.6](firmware/realtek_rtl9210B_fw1.35.6\(station-drivers.com\).zip), updated from 1.29.38 (SERIAL set to the device's own). Fixed random disconnects and 0-byte "not initialized" disk on reconnect. The enclosure is hidden when empty (`DIS_SHOW_EMPTY_DISK = 0x1`), so it was flashed with the NVMe installed |
+| Ugreen         | CM400       | RTL9210B     | [config](configure/RTL9210B_CG_UGREEN.cfg)           |                                      | Tested with firmware [1.35.6](firmware/realtek_rtl9210B_fw1.35.6\(station-drivers.com\).zip), updated from 1.29.38 (SERIAL set to the device's own). Fixed random disconnects and 0-byte "not initialized" disk on reconnect. The enclosure is hidden when empty (`DIS_SHOW_EMPTY_DISK = 0x1`), so it was flashed with the NVMe installed. Also updated from macOS, see [Flash from macOS](#flash-from-macos-firmware-only) |
 | Ugreen         | CM767       | RTL9210      | [config](configure/Ugreen_CM767.cfg)                 | [dump](dump/Ugreen_CM767.txt)        |       |
 | SmallRig       | SD-01       | RTL9210B     |                                                      | [dump](dump/SMALLRIG_SD-01.txt)      |       |
 | MKUO           | SD-01       | RTL9210(B ?) |                                                      |                                      |       |
@@ -121,7 +121,7 @@ You can check in the [configure](configure) folder or use values from the [dump]
 
 **Warning: Flashing the firmware can brick or permanently damage your device. Do it at your own risk. The author of this Git repository is not responsible for any damage to your device. If you brick your device, you can try to unbrick it with the [Unbrick](#unbrick) section.**
 
-**Info: The firmware update tool is only available for Windows and does not work well on Linux with Wine or in a virtual machine.**
+**Info: The full firmware update tool is only available for Windows and does not work well on Linux with Wine or in a virtual machine. A cut-down macOS build (`Mac/UTHSB_MPtool_Lite_Mini_v1.15.9.30314.dmg`, Intel + Apple Silicon) is inside the 1.34.29 and 1.34.39 archives. It updates the firmware only, see [Flash from macOS](#flash-from-macos-firmware-only).**
 
 1. Download the **correct** and latest firmware and tools from the `firmware` folder.
 2. Extract the archive.
@@ -137,6 +137,24 @@ You can check in the [configure](configure) folder or use values from the [dump]
 12. Launch the firmware update tool (such as UTHSB_MPtool) provided in the firmware archive.
 13. Select the configuration file (`.cfg`) of your device.
 14. Click on the flash/update device button and wait until the process is finished.
+
+### Flash from macOS (firmware only)
+
+Tested on one device only: Ugreen CM400 (RTL9210B), 1.29.38 to 1.35.6, on an Apple Silicon MacBook with macOS 26.7.3.
+
+The macOS "Mini" tool shows a device selector, a Firmware Bin selector and an Update Device button. It has no Dump menu and no configuration selector, so it can't dump or change the device configuration. The enclosure kept its manufacturer name, product name and serial after the update.
+
+1. Open `Mac/UTHSB_MPtool_Lite_Mini_v1.15.9.30314.dmg` from the 1.34.39 archive.
+2. Copy `UTHSB_MPtool_Lite.app` and the `gdfw` folder into the same folder on a local disk. Keep only the golden image for your controller in `gdfw` (`RTL9210B_gd_v4.30.23.071922.bin` for RTL9210B). Don't copy the `configure` folder.
+3. Put the firmware file alone in another folder (`gdfw/RTL9210B_v1.35.6.040126.bin` from the 1.35.6 archive).
+4. Connect the enclosure. Leave its volume mounted and idle: unmounting it while the tool is open froze the tool until the enclosure was replugged.
+5. Start the tool from a terminal to see its log: `sudo <folder>/UTHSB_MPtool_Lite.app/Contents/MacOS/UTHSB_MPtool_Lite`
+6. Select the device, select the firmware folder in Firmware Bin, click Update Device and wait until the process is finished.
+
+Notes:
+
+- `GeneralParser Error: Open cfg file failed.` in the terminal is expected without a `configure` folder.
+- Without the `gdfw` folder next to the app, the update stops before the firmware is written: `Wait_Boot_Ready(941) Not target boot mode. Current boot (2), tar boot (3).` then `Update Stopped! reason: Direct boot to golden/rom failed.` The enclosure stayed on the old firmware and kept working.
 
 ## Configuration
 
