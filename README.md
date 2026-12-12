@@ -116,6 +116,7 @@ You can check in the [configure](configure) folder or use values from the [dump]
 | Lexar          | E300        | RTL9210B     | [config](configure/LEXAR_E300.cfg)                   | [dump](dump/LEXAR_E300.txt)          |       |
 | Fideco | M210           | RTL9210C(N)     | [default config](configure/Fideco-M210-RTL9210-default.cfg) [low power boot drive config](configure/Fideco-M210-RTL9210-HighCompatibilityforBoot.cfg)   |       |       |
 | HAGiBiS        | MC100 Pro   | RTL9210B     | [config](configure/HAGiBiS_MC100_Pro.cfg)            | [dump](dump/HAGiBiS_MC100_Pro.txt)   |       |
+| HAGiBiS        | MC200 Pro   | RTL9210B     | [config](configure/HAGiBiS_MC200_Pro.cfg)            | [dump](dump/HAGiBiS_MC200_Pro.txt)   |       |
 
 ## How to Flash the Firmware
 
